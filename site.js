@@ -9,7 +9,11 @@ const ui = (en,kr) => ko ? kr : en;
 const text = value => String(value).replace(/[&<>"']/g, x => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 const href = p => p.doi ? 'https://doi.org/' + p.doi : p.openreview ? 'https://openreview.net/forum?id='+p.openreview : p.url;
 const link = (url,label) => url && url.startsWith('https://') ? '<a href="'+text(url)+'">'+text(label)+'</a>' : text(label);
-const researchAreas = new Set(all('#research [data-topic]').map(b=>b.dataset.topic));
+const topicLinks = all('#research [data-topic]');
+const researchAreas = new Map(topicLinks.map(a => [a.dataset.topic, a.closest('article').querySelector('h2,h3').textContent]));
+// Federated and split learning now appear in the transportation example.
+// Keep their publication filter and existing links to this subsection.
+researchAreas.set('distributed','Federated & Split Learning');
 // Classify only records that the sheet has already cleared for display.
 // A method and an application can both point to the same paper.
 function indexPaper(p) {
@@ -36,6 +40,9 @@ function indexPaper(p) {
     case '10.1109/tits.2026.3705379': tags.push('HierSplit');break;
   }
   if(areas.has('secure')&&!tags.includes('DP')&&!/model extraction/i.test(name))areas.delete('privacy');
+  if(areas.has('secure'))tags.push('Security','보안');
+  if(areas.has('privacy'))tags.push('프라이버시');
+  if(areas.has('mobility'))tags.push('Transportation','교통');
   return {...p,topics:[...areas],terms:tags.join(' ')};
 }
 function paper(p,compact=false) {
@@ -77,7 +84,7 @@ function render() {
   one('#exportBib').textContent=ui('Download BibTeX','BibTeX 다운로드');
   one('#exportBib').hidden=inReview||!shown.length;
   one('#topicBar').hidden=!topic;
-  if(topic)one('#topicLabel').textContent=one('[data-topic="'+topic+'"]').closest('article').querySelector('h2').textContent;
+  if(topic)one('#topicLabel').textContent=researchAreas.get(topic);
 }
 function setPath(next){
   const value = '#publications'+(next==='all'?'':'/'+next);
@@ -109,10 +116,6 @@ one('#more').onclick=()=>{
   if(!one('#searchRow').hidden)search(false);
   setPath(next);pick(next);topList();
 };
-all('[data-topic]').forEach(b=>b.onclick=()=>{
-  if(!one('#searchRow').hidden)search(false);
-  location.hash='publications/'+b.dataset.topic;
-});
 one('#clearTopic').onclick=()=>{setPath('all');pick('all')};
 function bibtex(p) {
   const journal=p.type==='journal';
@@ -171,7 +174,7 @@ function route(){
   menu(false);
   const parts=location.hash.slice(1).split('/');
   const page=pages.find(p=>p.id===parts[0])||pages[0];
-  const detail=parts[1];
+  const detail=parts[1]==='security'?'secure':parts[1]==='transportation'?'mobility':parts[1];
   const active=nav.find(n=>n.hash==='#'+page.id);
   nav.forEach(n=>{if(n===active)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current')});
   for (const section of pages)section.hidden=section!==page;
@@ -190,9 +193,15 @@ function route(){
     } else pick(['manuscript','recent','journal','conference'].includes(detail)?detail:'all');
   }
   if (location.hash)one('#main').focus({preventScroll:true});
-  if (page.id==='research' && researchAreas.has(detail))
-    document.getElementById(detail).scrollIntoView({block:'start'});
-  else window.scrollTo(0,0);
+  const inResearch=page.id==='research';
+  for(const article of all('.principles article')){
+    article.toggleAttribute('data-current',inResearch && article.id===detail);
+  }
+  if(inResearch && (researchAreas.has(detail)||detail==='applications')){
+    const target=document.getElementById(detail==='distributed'?'mobility':detail);
+    if(target.closest('.principles') && matchMedia('(min-width:891px)').matches)topList();
+    else target.scrollIntoView({block:'start'});
+  }else topList();
 }
 if(params.get('style')==='personal')document.body.classList.add('personal-page');
 document.addEventListener('click',e=>{
@@ -263,9 +272,15 @@ function renderHome(){
     }
   });
   const p=publications.find(item=>item.project==='https://muuty.github.io/SeoulMMOD/' && item.topics.includes('mobility'));
-  const bench=one('#benchmark');
-  bench.hidden=!p;
-  bench.innerHTML=p?'<strong>'+link(href(p),'SeoulMMOD')+' · '+text(p.short)+' '+p.year+'</strong> '+ui('Hourly origin–destination flows from 2023 to 2025.','2023–2025년 서울의 시간대별 출발지·목적지 통행량 데이터입니다.'):'';
+  for(const a of topicLinks){
+    const key=a.dataset.topic;
+    const count=catalogue.filter(item=>item.topics.includes(key)).length;
+    const label=ui('Related papers','관련 논문');
+    a.textContent=count?ui(label+' ('+count+')',label+' '+count+'편'):label;
+    a.setAttribute('aria-label',researchAreas.get(key)+' · '+a.textContent);
+  }
+  one('#mobilityData').hidden=!p;
+  one('#benchmark').innerHTML=p?link(href(p),'SeoulMMOD')+' · '+text(p.short)+' '+p.year:'';
   one('#mobilityLinks').innerHTML=p?[link(p.project,ui('Project','프로젝트')),link('https://github.com/muuty/SeoulMMOD','GitHub'),link('https://www.kaggle.com/datasets/muutyy/seoulmmod',ui('Dataset','데이터')),link('https://arxiv.org/abs/2610.13730','arXiv')].join(''):'';
   const figure=one('#mobilityFigure');
   figure.hidden=!p;

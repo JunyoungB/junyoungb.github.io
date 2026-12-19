@@ -49,16 +49,13 @@ main{flex:1;outline:none}
 .news li{display:grid;grid-template-columns:90px 1fr;align-items:baseline;padding:15px 0;font-size:1rem;line-height:1.62}
 .news time{font-weight:460;font-size:.92rem;color:#5d6670;font-variant-numeric:tabular-nums;letter-spacing:0}
 .news b{font-weight:690}
-.areas li a{display:block;padding:17px 0;line-height:1.45}
-.areas strong{display:block;font-weight:680;font-size:1.16rem;margin-bottom:3px}
-.areas span{font-size:.96rem;color:var(--gray)}
 .selected{margin-top:60px;padding-bottom:88px}
 .section-title{justify-content:space-between;align-items:baseline;gap:1em}
-.section-title>a,.networks a,.topics button,.project a,.contact a,figcaption a,.bio-prose a,#listFoot button,#clearTopic,#clear,dialog button{color:var(--blue);font-weight:550}
+.section-title>a,.networks a,.project a,.contact a,figcaption a,.bio-prose a,#listFoot button,#clearTopic,#clear,dialog button{color:var(--blue);font-weight:550}
 .section-title>a{font-size:.94rem}
 .page{padding:52px 0 95px;max-width:960px}
 .page>h1{text-align:center;margin-bottom:43px}
-.profile,.topics article,.contact,.classes h3,.cv h3{border-top:2px solid #222d38}
+.profile,.contact,.classes h3,.cv h3{border-top:2px solid #222d38}
 .profile{display:flex;gap:48px;padding:33px 0 36px;align-items:center}
 .profile img{width:171px;height:219px;object-fit:cover;object-position:center 28%}
 .profile h2{font-size:1.85rem;margin-bottom:6px}
@@ -68,7 +65,7 @@ dl{display:grid}
 .profile dl,.contact dl{grid-template-columns:74px 1fr;gap:3px 0;margin:19px 0 16px}
 dt{font-weight:600}
 .networks,.project{gap:6px 21px;flex-wrap:wrap;font-size:.97rem}
-.networks a,.project a,.topics button,.contact>a,.bio-prose a{border-bottom:1px solid #a9c1d8;line-height:1.5}
+.networks a,.project a,.contact>a,.bio-prose a{border-bottom:1px solid #a9c1d8;line-height:1.5}
 .cv h3,.classes h3{padding:19px 0 5px;margin-top:30px}
 .cv h3:first-child,.classes h3:first-child{margin-top:0}
 .cv p{padding:9px 0 1px}
@@ -78,11 +75,6 @@ dt{font-weight:600}
 .cv b{font-weight:610}
 .cv dd span,.cv dd em{display:block;color:var(--gray);font-size:.95rem}
 .cv dd em{margin-top:.25em}
-.topics article{display:grid;grid-template-columns:27% 1fr;row-gap:12px;padding:27px 0 32px;scroll-margin-top:25px}
-.topics h2{font-size:1.34rem}
-.topics p,.topics button,.topics .project{grid-column:2;justify-self:start}
-.topics p{line-height:1.8}
-.topics button,.topics .project{font-size:.95rem}
 figure{grid-column:1/-1;margin-top:25px}
 figcaption{text-align:center;color:var(--gray);font-size:.92rem;line-height:1.65;margin-top:12px}
 .courses li{display:flex;justify-content:space-between;gap:16px;font-weight:520}
@@ -146,7 +138,7 @@ pre{padding:19px;background:#f4f6f9;white-space:pre-wrap;font-size:.9rem;max-hei
   main a:hover,button:hover,footer a:hover{color:var(--blue);text-decoration:underline}
   .hero a:hover{color:#fff;text-decoration-color:currentColor}
   .areas a:hover{text-decoration:none}
-  .areas a:hover strong{text-decoration:underline;text-underline-offset:4px}
+  .areas a:hover strong,.areas h2 a:hover,.examples a:hover{text-decoration:underline;text-underline-offset:4px}
 }
 @media(max-width:1050px){
   :root{--gap:4.5vw}
@@ -157,7 +149,6 @@ pre{padding:19px;background:#f4f6f9;white-space:pre-wrap;font-size:.9rem;max-hei
   .map{left:54%}
   .pitch{font-size:1rem}
   .news li{grid-template-columns:81px 1fr}
-  .topics article{grid-template-columns:29% 1fr}
   .paper{grid-template-columns:17% 1fr}
   .resources{grid-column:2;justify-content:start;margin-top:7px}
 }
@@ -172,15 +163,12 @@ pre{padding:19px;background:#f4f6f9;white-space:pre-wrap;font-size:.9rem;max-hei
   .mark{font-size:1.35rem;gap:5px}
   .mark svg{width:62px}
   .welcome{width:55%;padding:36px 0}
-  .pitch br{display:none}
   .pitch{max-width:350px}
   .map{left:57%;width:64%}
   .hero .wrap{min-height:305px}
   .news li{display:block;padding-block:13px}
   .news time{display:block;font-size:.87rem;margin-bottom:2px}
   .overview{grid-template-columns:1.62fr 1fr}
-  .topics article{display:block}
-  .topics h2,.topics p{margin-bottom:12px}
   .profile{gap:30px}
   .filters{gap:19px}
   .personal-page .personal{grid-template-columns:40% 1fr}
@@ -206,9 +194,6 @@ pre{padding:19px;background:#f4f6f9;white-space:pre-wrap;font-size:.9rem;max-hei
   .news li{display:grid;grid-template-columns:73px 1fr;line-height:1.63;padding-block:13px}
   .news time{font-size:.84rem}
   .areas{margin-top:36px}
-  .areas li a{padding:14px 0}
-  .areas strong{font-size:1.05rem}
-  .areas span{font-size:.92rem}
   .selected,.personal-page .selected{margin-top:37px;padding-bottom:58px}
   .section-title{gap:6px}
   .section-title h2,.personal-page .section-title h2{font-size:clamp(1rem,4.8vw,1.28rem)}
@@ -230,13 +215,12 @@ pre{padding:19px;background:#f4f6f9;white-space:pre-wrap;font-size:.9rem;max-hei
   .profile dl,.contact dl{grid-template-columns:57px 1fr;margin:12px 0;font-size:.93rem}
   .profile .networks{font-size:.91rem;column-gap:14px}
   .cv dl{display:block}
-  .cv h3,.classes h3,.topics h2{font-size:1.16rem}
+  .cv h3,.classes h3{font-size:1.16rem}
   .cv dt{font-size:.91rem;border:0;padding-bottom:0}
   .cv dd{padding-top:3px}
   .courses li{display:block}
   .courses span{font-size:.91rem;display:block;margin-top:4px}
-  .topics article{padding-block:21px}
-  .topics p,.cv p{font-size:.98rem;line-height:1.75}
+  .cv p{font-size:.98rem;line-height:1.75}
   .project{column-gap:15px}
   figcaption{text-align:left;font-size:.88rem}
   .filters{gap:0;justify-content:space-between;flex-wrap:wrap}
@@ -275,16 +259,14 @@ pre{padding:19px;background:#f4f6f9;white-space:pre-wrap;font-size:.9rem;max-hei
 }
 .news b{white-space:nowrap}
 .welcome{pointer-events:auto}
-.areas li a{padding-block:19px}
 @media(max-width:680px){
-  .areas li a{padding-block:14px}
   .map{height:141px;margin-top:2px;mask-image:linear-gradient(transparent,#000 33%)}
   .map img{top:50%;transform:translateY(-62%)}
   .news a,.pitch{ text-wrap:pretty}
   .personal .networks a:first-child{flex-basis:100%}
   .personal .networks{column-gap:19px}
   .personal .bio-prose{max-width:35em}
-  .pitch.ko{max-width:365px}
+  .pitch.ko{max-width:365px;text-wrap:balance}
   .news time{font-size:.86rem}
   .profile .networks a:first-child{flex-basis:100%;border:none}
   .profile dl{grid-template-columns:54px 1fr}
@@ -316,26 +298,81 @@ main>section{scroll-margin-top:90px}
  .apply p{font-size:.98rem}
 }
 
-/* The subject list and the news column share the same baseline. */
-.areas li a{padding:9px 0 10px;line-height:1.28}
-.areas strong{font-size:1.02rem;font-weight:630;margin-bottom:2px}
-.areas span{display:block;font-size:.913rem;line-height:1.38;letter-spacing:-.008em}
-.topics h2{padding-right:24px;font-weight:670;line-height:1.35}
-.topics article+article{border-top:1px solid #c2cbd2}
-.topics .project{margin-top:2px}
-#benchmark{font-size:.995rem;line-height:1.73;color:var(--gray)}
-#benchmark strong{display:block;color:var(--ink);font-weight:640}
+
+/* Research links share the column with the news on the lab homepage. */
+.areas li a{display:block;padding:14px 0 15px;line-height:1.4}
+.areas strong{display:block;font-weight:660;font-size:1.1rem;margin-bottom:2px}
+.areas span{display:block;font-size:.95rem;color:var(--gray)}
+.examples{display:flex;gap:5px 17px;align-items:baseline;flex-wrap:wrap;padding-block:15px 0}
+.examples h3{font-size:.95rem;font-weight:600;color:var(--gray);letter-spacing:-.01em}
+.examples a,.interests a,.study p a{color:var(--blue);text-decoration:underline;text-decoration-color:#afc5d9;text-decoration-thickness:1px}
+.examples a{font-size:.96rem;font-weight:530}
+.interests a{font-weight:620}
+#topicBar{flex-wrap:wrap;row-gap:7px}
+
+/* Ethical AI – research questions and selected applications */
+#research{max-width:1030px}
+#researchtitle{margin-bottom:12px;color:var(--navy)}
+.research-intro{max-width:45em;margin:0 auto 40px;text-align:center;font-size:1.08rem;line-height:1.72;text-wrap:balance;color:#363e47}
+.principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4.7%;border-top:2px solid #222d38;padding-top:27px}
+.principles article{display:flex;flex-direction:column;scroll-margin-top:30px}
+@media(min-width:891px){
+  .principles article[data-current] h2{text-decoration:underline 2px;text-underline-offset:.28em;text-decoration-color:#7898b5}
+}
+.principles h2{font-size:1.45rem;color:var(--navy);margin-bottom:12px;font-weight:700}
+.topics p{line-height:1.78;text-wrap:pretty}
+.principles p{margin-bottom:14px}
+.topics .project{font-size:.935rem}
+.principles .project{margin-top:auto}
+.topics a[data-topic]{display:inline-flex;align-items:baseline;gap:.45em;border:0;line-height:1.85}
+.topics a[data-topic]:after{content:"→";font-size:1em;font-weight:450}
+.applications{margin-top:54px;scroll-margin-top:27px}
+#apptitle{font-size:1.5rem;padding-bottom:13px;border-bottom:2px solid #222d38}
+.applications article{display:grid;grid-template-columns:23% 1fr;padding:25px 0;scroll-margin-top:21px}
+.applications article+article{border-top:1px solid #c8d1da;padding-bottom:0}
+.applications h3{color:var(--navy);font-weight:650}
+.study .project{margin-top:11px}
+#mobilityData{grid-column:1/-1;display:grid;grid-template-columns:23% 1fr;margin-top:20px}
+#benchmark{grid-column:2;font-size:1.08rem;font-weight:620;margin:0 0 5px;line-height:1.6}
 #benchmark a,figcaption a{color:var(--blue)}
-#mobilityFigure{margin-top:18px}
+#mobilityData p,#mobilityLinks{grid-column:2}
+#mobilityLinks{margin-top:12px}
+#mobilityFigure{margin-top:27px}
 #mobilityFigure img{width:100%;max-width:1020px;margin-inline:auto}
 #mobilityFigure figcaption{max-width:65em;margin:14px auto 0;text-wrap:pretty}
-#topicBar{flex-wrap:wrap;row-gap:7px}
+@media(min-width:681px) and (max-width:1040px){
+  .principles{gap:3.7%}
+  .examples{column-gap:14px}
+  html:lang(en) .examples h3{flex-basis:100%}
+}
+@media(max-width:890px){
+  .principles{display:block;padding:0}
+  .principles article,.applications article{display:grid;grid-template-columns:25% 1fr;padding:21px 0;scroll-margin-top:15px}
+  .principles article+article{border-top:1px solid var(--line)}
+  .principles h2{font-size:1.28rem}
+  .principles p{margin-bottom:10px}
+  .principles .project{grid-column:2}
+  #mobilityData{grid-template-columns:25% 1fr}
+  .applications{margin-top:25px}
+  .research-intro{margin-bottom:28px}
+}
 @media(max-width:680px){
-  .areas li a{padding:12px 0}
-  .areas strong{font-size:1.04rem}
-  .topics h2{padding-right:0}
-  .topics .project{gap:9px 15px}
-  #benchmark{font-size:.95rem}
+  .pitch.ko{max-width:365px}
+  .areas li a{padding:13px 0}
+  .areas strong{font-size:1.05rem}
+  .areas span{font-size:.935rem}
+  .examples{column-gap:15px;padding-top:12px}
+  #researchtitle{text-align:left;margin-bottom:8px}
+  .research-intro{text-align:left;font-size:1rem;line-height:1.7;text-wrap:pretty;margin-bottom:25px}
+  .principles article,.applications article,#mobilityData{display:block}
+  .principles article,.applications article{padding:19px 0}
+  .principles h2,.applications h3{font-size:1.17rem;font-weight:670;margin-bottom:7px}
+  .topics p{font-size:.98rem;line-height:1.73}
+  .topics .project{margin-top:8px;gap:9px 15px}
+  .principles p{margin-bottom:0}
+  .topics a[data-topic]{padding:3px 0}
+  .applications{margin-top:19px}
+  #apptitle{font-size:1.35rem;padding-bottom:10px}
+  #benchmark{font-size:1.03rem}
   #mobilityFigure figcaption{font-size:.86rem;line-height:1.6;text-align:left}
-  .pitch.ko{max-width:330px}
 }
