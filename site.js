@@ -9,10 +9,39 @@ const ui = (en,kr) => ko ? kr : en;
 const text = value => String(value).replace(/[&<>"']/g, x => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 const href = p => p.doi ? 'https://doi.org/' + p.doi : p.openreview ? 'https://openreview.net/forum?id='+p.openreview : p.url;
 const link = (url,label) => url && url.startsWith('https://') ? '<a href="'+text(url)+'">'+text(label)+'</a>' : text(label);
+const researchAreas = new Set(all('#research [data-topic]').map(b=>b.dataset.topic));
+// Classify only records that the sheet has already cleared for display.
+// A method and an application can both point to the same paper.
+function indexPaper(p) {
+  const areas=new Set(p.topics);
+  const name=p.title;
+  const tags=[];
+  const add=(area,...words)=>{areas.add(area); tags.push(...words)};
+  if(/homomorphic|\bHE[- ]|encrypted|ciphertext|multiparty|multi-party|\bMPC\b/i.test(name))add('secure','암호','secure computation');
+  if(/homomorphic|\bHE[- ]/i.test(name))tags.push('HE','동형암호');
+  if(/portfolio|robo.advis|bank failure|central bank|financial|finance/i.test(name))add('finance','금융');
+  if(/federated|split learning/i.test(name))add('distributed','분산학습');
+  if(/federated/i.test(name))tags.push('FL','연합학습');
+  if(/split learning/i.test(name))tags.push('SL','분할학습');
+  if(/traffic|origin.destination|urban mobility/i.test(name))add('mobility','교통');
+  if(/\bfair(ness)?\b/i.test(name))add('fairness','공정성');
+  if(/differential(ly)? priv|privacy calibration|private prototypes/i.test(name))add('privacy','DP','차분 프라이버시');
+  if(/multi-?party|\bMPC\b/i.test(name))tags.push('MPC','다자간 계산');
+  switch(p.doi?.toLowerCase()){
+    case '10.1016/j.eswa.2024.124830':
+    case '10.1016/j.future.2025.107901': add('secure','MPC','다자간 계산','동형암호','HE');break;
+    case '10.1016/j.intfin.2023.101873':
+    case '10.1016/j.frl.2023.103794':
+    case '10.1049/ell2.12047': add('secure','동형암호','HE');break;
+    case '10.1109/tits.2026.3705379': tags.push('HierSplit');break;
+  }
+  if(areas.has('secure')&&!tags.includes('DP')&&!/model extraction/i.test(name))areas.delete('privacy');
+  return {...p,topics:[...areas],terms:tags.join(' ')};
+}
 function paper(p,compact=false) {
   const inReview = p.type === 'manuscript';
   const status = p.accepted ? ui('Accepted','채택') : '';
-  const state = inReview ? ui(p.stage, p.stage==='In revision'?'수정 중':p.stage==='Under review'?'심사 중':p.stage==='Under re-review'?'재심사 중':'투고 완료') : p.short+' '+p.year;
+  const state = inReview ? ui(p.stage==='Under re-review'?'Revised, under review':p.stage, p.stage==='In revision'?'수정 중':p.stage==='Under review'?'심사 중':p.stage==='Under re-review'?'재심사 중':'투고 완료') : p.short+' '+p.year;
   const sub = p.track==='AI for Social Impact' ? 'AISI' : p.track==='Evaluations and Datasets' ? 'E&D' : p.track;
   const tag = [sub, status].filter(Boolean).join(' · ');
   const who = p.authors.split(', ').map(a=>a==='Junyoung Byun'?'<strong>'+a+'</strong>':text(a)).join(', ');
@@ -36,8 +65,8 @@ function render() {
   const inReview = filter === 'manuscript';
   const set = inReview ? manuscripts : filter==='recent' ? publications.slice(0,6) : catalogue.filter(p=>filter==='all'||p.type===filter);
   shown = set.filter(p => {
-    const content = normalize([p.title,p.authors,p.venue,p.year,p.short,p.track,p.doi,p.stage,p.id,p.accepted?'accepted':'',p.topics?.join(' '),p.short==='AAAI'?'AISI':''].join(' '));
-    return (!topic || p.topics?.includes(topic)) && q.split(/\s+/).every(term=>content.includes(term));
+    const content = normalize([p.title,p.authors,p.venue,p.year,p.short,p.track,p.doi,p.stage,p.terms,p.accepted?'accepted':'',p.topics?.join(' '),p.short==='AAAI'?'AISI':''].join(' '));
+    return (!topic || p.topics?.includes(topic)) && q.split(/\s+/).every(term=>/^(dp|he|fl|sl|mpc)$/.test(term)?content.split(/\s+/).includes(term):content.includes(term));
   });
   renderHome();
   one('#papers').innerHTML=shown.map(p=>paper(p)).join('')||(loadingState==='ok'?'<p class="empty">'+ui('No matching papers.','검색 결과가 없습니다.')+'</p>':'');
@@ -152,7 +181,7 @@ function route(){
     one('#searchRow').hidden=true;
     one('#searchBtn').setAttribute('aria-expanded','false');
     one('#find').value='';
-    if (['privacy','mobility','fairness'].includes(detail))pick('all',detail);
+    if (researchAreas.has(detail))pick('all',detail);
     else if(detail==='news'){
       one('#searchRow').hidden=false;
       one('#searchBtn').setAttribute('aria-expanded','true');
@@ -161,7 +190,7 @@ function route(){
     } else pick(['manuscript','recent','journal','conference'].includes(detail)?detail:'all');
   }
   if (location.hash)one('#main').focus({preventScroll:true});
-  if (page.id==='research' && ['privacy','mobility','fairness'].includes(detail))
+  if (page.id==='research' && researchAreas.has(detail))
     document.getElementById(detail).scrollIntoView({block:'start'});
   else window.scrollTo(0,0);
 }
@@ -199,7 +228,8 @@ function newsHtml(){
       label=ui(count+' papers '+(p.accepted?'accepted at ':'published in ')+venue+'.',venue+'에 '+about+'논문 '+quantity+' 편이 '+(p.accepted?'채택':'게재')+'되었습니다.');
     }else if(p.accepted){
       label=ui('Our paper '+(story?text(story)+' ':'')+'was accepted at '+venue+track+'.',story?text(story)+'이 '+venue+track+'에 채택되었습니다.':venue+track+'에 논문 한 편이 채택되었습니다.');
-    }else if(story && p.type==='conference') label=ui(text(story)+' '+venue,venue+'에서 '+text(story));
+    }else if(story && p.type==='conference') label=ui(venue+' · '+text(story),venue+'에서 '+text(story));
+    else if(p.type==='journal'&&Number(p.month.slice(0,4))<p.year)label=ui(text(story||p.title)+' appeared online in '+venue+' ('+p.year+' issue).',text(story||p.title)+(story?.endsWith('연구')?'가 ':'이 ')+venue+' '+p.year+'년 권호에 앞서 온라인으로 공개되었습니다.');
     else if(story)label=ui(text(story)+' was published in '+venue+'.',text(story)+(story.endsWith('연구')?'가 ':'이 ')+venue+'에 실렸습니다.');
     else label=ui('New publication in '+venue+' — '+text(p.title),venue+'에 논문 한 편이 게재되었습니다.');
     return '<li><time>'+text(p.month.replace('-','. '))+'</time><a href="#publications/news/'+encodeURIComponent(channel)+'">'+label+'</a></li>';
@@ -232,16 +262,20 @@ function renderHome(){
       const retry=document.createElement('button');retry.type='button';retry.textContent=ui('Try again','다시 시도');retry.onclick=refresh;el.append(retry);
     }
   });
-  const p=publications.find(item=>item.project&&item.topics.includes('mobility'));
-  one('#mobilityLinks').innerHTML=p?[link(p.project,ui('Project','프로젝트')),link(p.project.replace('https://muuty.github.io/','https://github.com/muuty/'),'GitHub'),link('https://www.kaggle.com/datasets/muutyy/'+p.project.split('/')[3].toLowerCase(),'Dataset')].join(''):'';
+  const p=publications.find(item=>item.project==='https://muuty.github.io/SeoulMMOD/' && item.topics.includes('mobility'));
+  const bench=one('#benchmark');
+  bench.hidden=!p;
+  bench.innerHTML=p?'<strong>'+link(href(p),'SeoulMMOD')+' · '+text(p.short)+' '+p.year+'</strong> '+ui('Hourly origin–destination flows from 2023 to 2025.','2023–2025년 서울의 시간대별 출발지·목적지 통행량 데이터입니다.'):'';
+  one('#mobilityLinks').innerHTML=p?[link(p.project,ui('Project','프로젝트')),link('https://github.com/muuty/SeoulMMOD','GitHub'),link('https://www.kaggle.com/datasets/muutyy/seoulmmod',ui('Dataset','데이터')),link('https://arxiv.org/abs/2610.13730','arXiv')].join(''):'';
   const figure=one('#mobilityFigure');
   figure.hidden=!p;
   if(!p){figure.replaceChildren();delete figure.dataset.locale;return}
-  if(figure.dataset.locale===document.documentElement.lang)return;
-  figure.dataset.locale=document.documentElement.lang;
-  const caption=ui('Annual outflows from one origin by district and neighborhood. Colors show the dominant mode of transport to each destination.','같은 출발지에서 서울 각 구와 동으로 이동한 연간 통행량입니다. 색은 목적지별로 가장 많이 이용한 교통수단을 나타냅니다.');
+  const figureKey=[document.documentElement.lang,p.year,p.project,p.short].join('|');
+  if(figure.dataset.locale===figureKey)return;
+  figure.dataset.locale=figureKey;
+  const caption=ui('Trips from the same origin in 2024, aggregated by district and neighborhood. Colors indicate the most common mode of travel to each destination.','2024년 통행 자료를 기준으로 한 출발지에서 각 구와 동으로 이동한 통행량을 그렸습니다. 선의 색은 목적지별로 가장 많이 이용한 교통수단을 나타냅니다.');
   const img='<img loading="lazy" src="assets/flows.png" width="2887" height="1119" alt="'+text(caption)+'">';
-  figure.innerHTML='<a href="'+text(p.project)+'">'+img+'</a><figcaption>'+text(caption)+' '+link(p.project,p.title.split(':')[0])+' (2024).</figcaption>';
+  figure.innerHTML='<a href="'+text(p.project)+'">'+img+'</a><figcaption>'+link(p.pdf||p.project,'SeoulMMOD · '+p.short+' '+p.year+' · '+ui('Figure 1','그림 1'))+'<br>'+text(caption)+'</figcaption>';
 }
 let running=false, lastCheck=0, lastResponse='';
 function applyFeed(data,state) {
@@ -255,7 +289,7 @@ function applyFeed(data,state) {
   if(loadingState===state&&fingerprint===lastResponse)return;
   if(dlg.open)dlg.close();
   one('#bibtext').textContent='';activePaper=undefined;
-  publications=data?.publications||[];
+  publications=(data?.publications||[]).map(indexPaper);
   manuscripts=data?.manuscripts||[];
   catalogue=publications.slice().sort(byYear);
   loadingState=state;lastResponse=fingerprint;

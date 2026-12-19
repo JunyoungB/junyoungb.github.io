@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ethical AI Lab | Chung-Ang University</title>
-<meta name="description" content="중앙대학교 응용통계학과 변준영 교수 연구실. Junyoung Byun, Ethical AI Lab, Department of Applied Statistics, Chung-Ang University. Privacy, fairness and mobility.">
+<meta name="description" content="중앙대학교 응용통계학과 변준영 교수 연구실. Junyoung Byun, Ethical AI Lab, Department of Applied Statistics, Chung-Ang University. Secure computation, differential privacy, federated learning, fairness, finance and mobility.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' fill='%230a345e'/%3E%3Cpath d='M6 7h18M6 15h13M6 23h18' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=3">
 </head>
 <body>
 <a class="skip" href="#main" data-en="Skip to content">본문으로</a>
@@ -31,19 +31,26 @@
       <div class="welcome">
         <p data-en="Chung-Ang University · Applied Statistics">중앙대학교 응용통계학과</p>
         <h1>Ethical AI Lab</h1>
-        <div class="pitch ko">개인정보를 보호하는 학습 알고리즘을 개발하고,<br>AI의 판단이 집단에 따라 어떻게 달라지는지 연구합니다.</div>
-        <div class="pitch en">We develop learning algorithms that protect personal data and study how their decisions differ across groups.</div>
+        <div class="pitch ko">데이터 프라이버시와 알고리즘 공정성을 연구하고,<br>금융과 교통 문제에 적용합니다.</div>
+        <div class="pitch en">We study how to learn from sensitive data and how to measure fairness, with applications in finance and transportation.</div>
         <a class="director" href="#professor" data-en="Prof. Junyoung Byun">지도교수 변준영</a>
       </div>
     </div>
   </div>
   <div class="wrap joining">
   <h2 data-en="Join the lab">연구실 지원 안내</h2>
-  <p><span data-en="Interested in our research? ">관심 있는 연구 주제와 직접 풀어 보고 싶은 문제를 </span><a href="#contact/apply" data-en="See how to apply by email.">이메일로 보내 주세요.</a></p>
+  <p><span data-en="We welcome students who ask their own questions and put ideas to the test. ">스스로 질문을 세우고 직접 답을 검증해 보고 싶은 학생을 기다립니다. </span><a href="#contact/apply" data-en="How to apply">지원 방법</a></p>
   </div>
   <div class="wrap overview">
     <section class="news"><h2>News</h2><ul id="newsList"></ul></section>
-    <section class="areas"><h2>Research Areas</h2><ul><li><a href="#research/privacy"><strong>Data Privacy</strong><span data-en="Differential privacy and homomorphic encryption">차분 프라이버시와 동형암호</span></a></li><li><a href="#research/fairness"><strong>Algorithmic Fairness</strong><span data-en="Measuring and reducing group disparities">집단 간 격차의 추정과 완화</span></a></li><li><a href="#research/mobility"><strong>Urban Mobility</strong><span data-en="Spatiotemporal models for traffic forecasting">시공간 데이터 분석과 교통 예측</span></a></li></ul></section>
+    <section class="areas"><h2>Research Areas</h2><ul>
+      <li><a href="#research/secure"><strong>Secure Computation</strong><span data-en="Homomorphic encryption and secure multiparty computation">동형암호와 안전한 다자간 계산</span></a></li>
+      <li><a href="#research/privacy"><strong>Data Privacy</strong><span data-en="Differential privacy and information leakage">차분 프라이버시와 정보 노출 위험</span></a></li>
+      <li><a href="#research/distributed"><strong>Federated &amp; Split Learning</strong><span data-en="Distributed learning and communication costs">연합학습과 분할학습</span></a></li>
+      <li><a href="#research/fairness"><strong>Algorithmic Fairness</strong><span data-en="Estimating and reducing disparities">집단 간 격차의 추정과 완화</span></a></li>
+      <li><a href="#research/finance"><strong>Finance</strong><span data-en="Portfolio optimization and bank failure prediction">포트폴리오 최적화와 은행 부실 예측</span></a></li>
+      <li><a href="#research/mobility"><strong>Urban Mobility</strong><span data-en="Traffic forecasting and travel demand in Seoul">시공간 교통 예측과 서울의 통행량 분석</span></a></li>
+    </ul></section>
   </div>
   <section class="wrap personal">
     <div><h1>Junyoung Byun <span lang="ko">변준영</span></h1>
@@ -51,9 +58,8 @@
     <p class="en">Assistant Professor, Department of Applied Statistics<br>Chung-Ang University, Seoul</p>
     <div class="networks"><a href="mailto:junyoungb@cau.ac.kr">junyoungb@cau.ac.kr</a><a href="https://scholar.google.com/citations?user=okHrGt0AAAAJ&amp;sortby=pubdate">Google Scholar</a><a href="https://openreview.net/profile?id=~Junyoung_Byun3">OpenReview</a></div></div>
     <div class="bio-prose">
-    <p class="ko">머신러닝의 프라이버시와 공정성을 연구합니다. 최근에는 개인정보를 보호하려면 학습 과정에 잡음을 얼마나 더해야 하는지, 설문 표본에서 관찰한 집단 간 격차가 모집단에서도 나타나는지 살펴보고 있습니다.</p>
-    <p class="en">I study privacy and fairness in machine learning at Chung-Ang University. Two questions guide my recent work. How much noise is needed to protect individual records? When does a gap between groups in a survey hold for the population as a whole?</p>
-
+    <p class="ko">여러 기관이 데이터를 공개하지 않고도 함께 통계 모형을 추정하는 방법을 연구합니다. 동형암호, 안전한 다자간 계산, 차분 프라이버시, 연합학습을 금융과 교통 문제에 적용합니다. 알고리즘이 집단별로 어떤 결과를 내는지 분석하는 일에도 관심이 있습니다.</p>
+    <p class="en">I study how organizations can estimate statistical models together while keeping their data private. My work draws on homomorphic encryption, secure multiparty computation, differential privacy and federated learning, with applications in finance and transportation. I also study how algorithmic decisions affect different groups.</p>
     </div>
   </section>
   <section class="wrap selected"><div class="section-title"><h2>Recent Publications</h2><a href="#publications" data-en="All publications">전체 논문 보기</a></div><div id="latest"></div><p class="updateState" role="status"></p></section>
@@ -68,7 +74,7 @@
   </div>
   <div class="cv">
     <h3>Research Interests</h3>
-    <p><span data-en="Differential privacy, machine learning with homomorphic encryption, algorithmic fairness, traffic forecasting">차분 프라이버시, 동형암호 기반 기계학습, 알고리즘 공정성, 교통 예측</span></p>
+    <p><span data-en="Homomorphic encryption and secure multiparty computation, differential privacy, federated and split learning, algorithmic fairness, finance and urban mobility">동형암호와 안전한 다자간 계산, 차분 프라이버시, 연합학습과 분할학습, 알고리즘 공정성, 금융과 도시 교통</span></p>
     <h3>Academic Positions</h3>
       <dl>
         <dt data-en="Sep 2023 – present">2023. 9 – 현재</dt><dd><b data-en="Assistant Professor, Chung-Ang University">중앙대학교 조교수</b><span data-en="Department of Applied Statistics">응용통계학과</span></dd>
@@ -84,17 +90,32 @@
   
 <section id="research" class="page wrap" aria-labelledby="researchtitle" hidden><h1 id="researchtitle">Research</h1>
   <div class="topics">
-  <article id="privacy"><h2>Data Privacy</h2>
-    <p data-en="How much noise does a statistic need to protect individual records? We study this question for kernel means approximated with random features. We also work on private classification when some classes have very few examples.">차분 프라이버시를 보장하려면 통계량에 얼마나 많은 잡음을 더해야 할까요? 무작위 특성으로 커널 평균을 근사할 때 필요한 잡음의 크기를 계산하고, 데이터가 적은 범주에서도 분류 성능을 유지할 수 있는 방법을 연구합니다.</p>
-    <button type="button" data-topic="privacy" data-en="Related papers">관련 논문</button></article>
-  <article id="fairness"><h2>Algorithmic Fairness</h2>
-    <p data-en="Does a gap between survey respondents hold in the wider population? We examine how sampling designs and survey weights affect fairness estimates and their uncertainty. We also develop methods for reducing disparities in classification and clustering.">설문에 응답한 사람들 사이에서 관찰된 격차를 전체 인구에 일반화할 수 있을까요? 표본 추출 방식과 가중치에 따라 공정성 평가가 얼마나 달라지는지 분석합니다. 분류와 군집화에서 집단 간 격차를 줄이는 알고리즘도 개발합니다.</p>
-    <button type="button" data-topic="fairness" data-en="Related papers">관련 논문</button></article>
-  <article id="mobility"><h2>Urban Mobility</h2>
-    <p data-en="We study how organizations can forecast traffic together without pooling their raw data and how well the resulting models transfer across years and travel modes.">여러 기관이 교통 데이터를 한곳에 모으지 않고 교통량을 예측하는 방법을 연구합니다. 예측 성능이 연도와 교통수단에 따라 어떻게 달라지는지도 살펴봅니다.</p>
-    <div class="project"><button type="button" data-topic="mobility" data-en="Related papers">관련 논문</button><span id="mobilityLinks"></span></div>
-    <figure id="mobilityFigure" hidden></figure>
-  </article>
+    <article id="secure"><h2>Secure Computation</h2>
+      <p data-en="We develop algorithms for fitting regression models and support vector machines on data encrypted with homomorphic encryption (HE). For logistic regression, we redesign the training algorithm to reduce the cost of operations on ciphertexts. We also combine HE with secure multiparty computation (MPC) when several parties need to keep their inputs private.">동형암호(HE)를 이용해 암호문 상태에서 회귀 모형과 서포트 벡터 머신을 학습하는 방법을 연구합니다. 예를 들어 로지스틱 회귀에서는 암호문 연산에 드는 비용을 줄이기 위해 학습 알고리즘 자체를 바꿉니다. 여러 참여자가 각자의 입력을 비밀로 유지해야 할 때는 안전한 다자간 계산(MPC)을 함께 활용합니다.</p>
+      <div class="project"><button type="button" data-topic="secure" data-en="Related papers">관련 논문</button></div>
+    </article>
+    <article id="privacy"><h2>Data Privacy</h2>
+      <p data-en="We study how much noise a statistic needs for differential privacy (DP). Recent work examines how approximating a kernel mean changes that amount and how privacy affects classification for rare classes. We also investigate whether a retrieval system reveals that a particular document is in its collection.">차분 프라이버시(DP)를 만족하려면 통계량에 얼마나 많은 잡음을 더해야 하는지 분석합니다. 최근에는 커널 평균의 근사 방식이 필요한 잡음의 크기에 미치는 영향과, 표본이 적은 범주에서 분류 정확도가 얼마나 달라지는지를 연구했습니다. 검색 시스템이 특정 문서의 포함 여부를 노출하는 문제도 다룹니다.</p>
+      <div class="project"><button type="button" data-topic="privacy" data-en="Related papers">관련 논문</button></div>
+    </article>
+    <article id="distributed"><h2>Federated &amp; Split Learning</h2>
+      <p data-en="We study the trade-off between communication and predictive accuracy in federated learning (FL) and split learning (SL). For traffic forecasting, HierSplit compresses local sensor representations into a small set of tokens. A server combines the tokens across regions and returns them so that each local model can use information from the rest of the network.">연합학습(FL)과 분할학습(SL)에서 기관 간에 주고받는 정보의 양과 예측 정확도의 관계를 연구합니다. 교통 예측 모델 HierSplit은 각 기관의 센서별 정보를 소수의 토큰으로 요약합니다. 서버가 이 토큰을 결합해 돌려주면 각 기관은 다른 지역의 교통 흐름을 반영해 예측합니다.</p>
+      <div class="project"><button type="button" data-topic="distributed" data-en="Related papers">관련 논문</button></div>
+    </article>
+    <article id="fairness"><h2>Algorithmic Fairness</h2>
+      <p data-en="When does a disparity among survey respondents extend to the population? We examine how survey design and weights affect fairness estimates and their uncertainty. We also develop methods for fair classification and clustering that protect individual records.">설문 응답자에게서 관찰된 집단 간 격차를 모집단 수준에서 어떻게 해석할 수 있을지 연구합니다. 표본 설계와 가중치가 공정성 지표와 추정의 불확실성에 미치는 영향을 분석하고, 개인정보를 보호하면서 분류와 군집화의 공정성을 높이는 방법을 개발합니다.</p>
+      <div class="project"><button type="button" data-topic="fairness" data-en="Related papers">관련 논문</button></div>
+    </article>
+    <article id="finance"><h2>Finance</h2>
+      <p data-en="We study mean–variance optimization and Black–Litterman models for investors who want portfolio recommendations without disclosing their views or risk preferences. We have combined HE and MPC to compute portfolio weights. In work on bank failures, we examine how differential privacy affects both predictive accuracy and interpretability.">투자자가 자신의 투자 전망이나 위험 선호를 그대로 공개하지 않고도 포트폴리오를 추천받을 수 있도록 평균–분산 최적화와 블랙–리터만 모형을 연구합니다. 동형암호와 다자간 계산을 결합해 최적 투자 비중을 구하는 방법을 제안했고, 은행 부실 예측에서는 차분 프라이버시가 모형의 예측력과 해석 가능성에 미치는 영향을 살펴봤습니다.</p>
+      <div class="project"><button type="button" data-topic="finance" data-en="Related papers">관련 논문</button></div>
+    </article>
+    <article id="mobility"><h2>Urban Mobility</h2>
+      <p data-en="We forecast traffic from road sensors and study how demand between origins and destinations varies by time and mode of travel. We compare forecasting models across years and spatial scales using hourly estimates for six modes of travel in Seoul’s 25 districts and 426 administrative neighborhoods.">교통 센서 자료로 도로의 교통량을 예측하고, 출발지와 목적지 사이의 이동 수요가 시간과 교통수단에 따라 어떻게 달라지는지 분석합니다. 서울의 25개 구와 426개 행정동에서 6개 교통수단별로 추정한 시간대별 통행량을 이용해 지역 단위와 연도가 바뀔 때 예측 성능을 비교합니다.</p>
+      <p id="benchmark" hidden></p>
+      <div class="project"><button type="button" data-topic="mobility" data-en="Related papers">관련 논문</button><span id="mobilityLinks"></span></div>
+      <figure id="mobilityFigure" hidden></figure>
+    </article>
   </div>
 </section>
 <section id="publications" class="page wrap" aria-labelledby="publicationstitle" hidden><h1 id="publicationstitle">Publications</h1>
@@ -104,7 +125,7 @@
         <button type="button" data-filter="all" aria-pressed="false" data-en="All">전체</button>
         <button type="button" data-filter="conference" aria-pressed="false" data-en="Conferences">학회</button>
         <button type="button" data-filter="journal" aria-pressed="false" data-en="Journals">저널</button>
-        <button type="button" data-filter="manuscript" aria-pressed="false" data-en="Under review">투고·수정 중</button>
+        <button type="button" data-filter="manuscript" aria-pressed="false" data-en="Manuscripts">투고·수정 중</button>
         <button id="searchBtn" class="icon" type="button" aria-label="Search publications" aria-expanded="false" aria-controls="searchRow"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/></svg></button>
       </div>
     </div>
@@ -139,8 +160,8 @@
 <section id="contact" class="page wrap" aria-labelledby="contacttitle" hidden><h1 id="contacttitle">Contact</h1>
   <section class="apply" id="apply">
     <h2 data-en="Join the lab">연구실 지원 안내</h2>
-    <p data-en="We welcome students who like to question the assumptions behind a result, work through a derivation, or investigate why an experiment turned out differently than expected.">논문을 읽다가 ‘이 가정이 꼭 필요할까?’라는 의문이 들면 직접 식을 유도해 보거나, 실험 결과가 예상과 다를 때 그 이유를 끝까지 파고드는 학생을 기다립니다.</p>
-    <p><span data-en="Please email me a short introduction and a research question you would like to work on. If you have explored it already, I would love to hear what you tried. ">간단한 자기소개와 직접 풀어 보고 싶은 문제를 적어 보내 주세요. 이미 시도해 본 방법이 있다면 그 과정도 궁금합니다. </span></p>
+    <p data-en="We value curiosity and independent judgment. Whether an idea comes from a paper or an AI tool, we explore the assumptions behind it and test it together.">우리 연구실은 스스로 질문하고 판단하는 태도를 소중히 여깁니다. 논문에서 읽은 주장이든 AI가 제안한 아이디어든, 어떤 가정에서 성립하는지 함께 따져 보고 직접 검증합니다.</p>
+    <p data-en="If you’re interested in joining the lab, please email a brief introduction and your research interests.">연구실에 관심이 있다면 간단한 자기소개와 관심 연구 주제를 이메일로 보내 주세요.</p>
     <a href="mailto:junyoungb@cau.ac.kr?subject=%5BEAI%20Lab%5D%20Research%20inquiry">junyoungb@cau.ac.kr</a>
   </section>
   <div class="contact">
@@ -158,14 +179,14 @@
 <footer><div class="wrap">
   <div><strong>Ethical AI Lab</strong><span>Chung-Ang University</span></div>
   <div><a href="mailto:junyoungb@cau.ac.kr">junyoungb@cau.ac.kr</a><span>© 2026 Junyoung Byun</span></div>
-  <details><summary data-en="Map credits">지도 출처</summary><p>본 데이터는 통계청 <a href="https://sgis.kostat.go.kr">통계지리정보서비스(SGIS)</a>에서 공공누리 제1유형으로 개방한 행정동 경계를 가공한 것이며(가공: <a href="https://github.com/vuski/admdongkor">vuski/admdongkor</a>), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>으로 배포됩니다. 서울 지역 경계 단순화 및 도식화 (2024. 10. 기준).</p></details>
+  <details><summary data-en="Map credits">지도 출처</summary><p class="en">Seoul administrative boundaries, October 2024. Statistics Korea, <a href="https://sgis.kostat.go.kr">SGIS</a> (KOGL Type 1), processed by <a href="https://github.com/vuski/admdongkor">vuski</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Simplified for this map.</p><p class="ko">본 데이터는 통계청 <a href="https://sgis.kostat.go.kr">통계지리정보서비스(SGIS)</a>에서 공공누리 제1유형으로 개방한 행정동 경계를 가공한 것이며(가공: <a href="https://github.com/vuski/admdongkor">vuski/admdongkor</a>), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>으로 배포됩니다. 서울 지역 경계 단순화 및 도식화 (2024. 10. 기준).</p></details>
 </div></footer>
 <dialog id="citation" aria-labelledby="bibheading">
   <div class="dialoghead"><h2 id="bibheading">BibTeX</h2><button type="button" id="dismiss" data-en="Close">닫기</button></div>
   <pre tabindex="0" id="bibtext"></pre>
   <div class="dialogfoot"><button type="button" id="copy" data-en="Copy">복사</button><button type="button" id="save" data-en="Download .bib">파일로 저장</button><span role="status" id="status"></span></div>
 </dialog>
-<script src="config.js?v=2"></script>
-<script src="site.js?v=2"></script>
+<script src="config.js?v=3"></script>
+<script src="site.js?v=3"></script>
 </body>
 </html>
