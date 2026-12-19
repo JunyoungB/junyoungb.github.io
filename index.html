@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ethical AI Lab | Chung-Ang University</title>
+<meta name="description" content="중앙대학교 응용통계학과 변준영 교수 연구실. Junyoung Byun, Ethical AI Lab, Department of Applied Statistics, Chung-Ang University. Privacy, fairness and mobility.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' fill='%230a345e'/%3E%3Cpath d='M6 7h18M6 15h13M6 23h18' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to content">본문으로</a>
+<header id="mast">
+  <div class="wrap bar">
+    <a href="#home" aria-label="Ethical AI Lab" class="mark">
+      <svg viewBox="0 0 87 34" width="87" height="34" aria-hidden="true"><path fill="currentColor" d="M1 1H32L28 8H1ZM1 13H24L20 20H1ZM1 25H20L16 32H1ZM21 32L39 1H49L32 32ZM52 1L70 32H59L47 10ZM74 1H84V32H74Z"/><path fill="#e94925" d="M45.4 20L52 32H38.8Z"/></svg><span>LAB</span>
+    </a>
+    <a href="#home" class="plain-mark">Ethical AI Lab</a>
+    <nav id="nav" aria-label="Main"><a href="#home">Home</a><a href="#professor">Professor</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#teaching">Teaching</a><a href="#contact">Contact</a></nav>
+    <button id="language" type="button" lang="en">EN</button>
+    <button id="menu" class="icon" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<section id="home">
+  <div class="hero">
+    <div class="wrap">
+      <a class="map" href="#research/mobility" aria-label="Seoul · Urban mobility"><img width="780" height="655" src="assets/seoul.svg" alt="서울시 행정동 지도와 중앙대학교 위치"></a>
+      <div class="welcome">
+        <p data-en="Chung-Ang University · Applied Statistics">중앙대학교 응용통계학과</p>
+        <h1>Ethical AI Lab</h1>
+        <div class="pitch ko">개인정보를 보호하는 학습 알고리즘을 개발하고,<br>AI의 판단이 집단에 따라 어떻게 달라지는지 연구합니다.</div>
+        <div class="pitch en">We develop learning algorithms that protect personal data and study how their decisions differ across groups.</div>
+        <a class="director" href="#professor" data-en="Prof. Junyoung Byun">지도교수 변준영</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap joining">
+  <h2 data-en="Join the lab">연구실 지원 안내</h2>
+  <p><span data-en="Interested in our research? ">관심 있는 연구 주제와 직접 풀어 보고 싶은 문제를 </span><a href="#contact/apply" data-en="See how to apply by email.">이메일로 보내 주세요.</a></p>
+  </div>
+  <div class="wrap overview">
+    <section class="news"><h2>News</h2><ul id="newsList"></ul></section>
+    <section class="areas"><h2>Research Areas</h2><ul><li><a href="#research/privacy"><strong>Data Privacy</strong><span data-en="Differential privacy and homomorphic encryption">차분 프라이버시와 동형암호</span></a></li><li><a href="#research/fairness"><strong>Algorithmic Fairness</strong><span data-en="Measuring and reducing group disparities">집단 간 격차의 추정과 완화</span></a></li><li><a href="#research/mobility"><strong>Urban Mobility</strong><span data-en="Spatiotemporal models for traffic forecasting">시공간 데이터 분석과 교통 예측</span></a></li></ul></section>
+  </div>
+  <section class="wrap personal">
+    <div><h1>Junyoung Byun <span lang="ko">변준영</span></h1>
+    <p class="ko">중앙대학교 응용통계학과 조교수<br>Ethical AI Lab</p>
+    <p class="en">Assistant Professor, Department of Applied Statistics<br>Chung-Ang University, Seoul</p>
+    <div class="networks"><a href="mailto:junyoungb@cau.ac.kr">junyoungb@cau.ac.kr</a><a href="https://scholar.google.com/citations?user=okHrGt0AAAAJ&amp;sortby=pubdate">Google Scholar</a><a href="https://openreview.net/profile?id=~Junyoung_Byun3">OpenReview</a></div></div>
+    <div class="bio-prose">
+    <p class="ko">머신러닝의 프라이버시와 공정성을 연구합니다. 최근에는 개인정보를 보호하려면 학습 과정에 잡음을 얼마나 더해야 하는지, 설문 표본에서 관찰한 집단 간 격차가 모집단에서도 나타나는지 살펴보고 있습니다.</p>
+    <p class="en">I study privacy and fairness in machine learning at Chung-Ang University. Two questions guide my recent work. How much noise is needed to protect individual records? When does a gap between groups in a survey hold for the population as a whole?</p>
+
+    </div>
+  </section>
+  <section class="wrap selected"><div class="section-title"><h2>Recent Publications</h2><a href="#publications" data-en="All publications">전체 논문 보기</a></div><div id="latest"></div><p class="updateState" role="status"></p></section>
+</section>
+<section id="professor" class="page wrap" aria-labelledby="professortitle" hidden><h1 id="professortitle">Professor</h1>
+  <div class="profile">
+    <img src="assets/junyoung-byun.jpg" width="170" height="222" loading="lazy" alt="변준영 Junyoung Byun">
+    <div><h2><span class="ko">변준영 <small>Junyoung Byun</small></span><span class="en">Junyoung Byun <small>변준영</small></span></h2>
+    <p data-en="Assistant Professor, Department of Applied Statistics, Chung-Ang University">중앙대학교 응용통계학과 조교수</p>
+    <dl><dt>Office</dt><dd data-en="Building 310, Room 1048">310관 1048호</dd><dt>Tel</dt><dd><a href="tel:+8228205161">+82 2 820 5161</a></dd></dl>
+    <div class="networks"><a href="mailto:junyoungb@cau.ac.kr">junyoungb@cau.ac.kr</a><a href="https://scholar.google.com/citations?user=okHrGt0AAAAJ&amp;sortby=pubdate">Google Scholar</a><a href="https://openreview.net/profile?id=~Junyoung_Byun3">OpenReview</a></div></div>
+  </div>
+  <div class="cv">
+    <h3>Research Interests</h3>
+    <p><span data-en="Differential privacy, machine learning with homomorphic encryption, algorithmic fairness, traffic forecasting">차분 프라이버시, 동형암호 기반 기계학습, 알고리즘 공정성, 교통 예측</span></p>
+    <h3>Academic Positions</h3>
+      <dl>
+        <dt data-en="Sep 2023 – present">2023. 9 – 현재</dt><dd><b data-en="Assistant Professor, Chung-Ang University">중앙대학교 조교수</b><span data-en="Department of Applied Statistics">응용통계학과</span></dd>
+        <dt data-en="Sep 2022 – Aug 2023">2022. 9 – 2023. 8</dt><dd><b data-en="Postdoctoral Researcher, Seoul National University">서울대학교 박사후연구원</b><span data-en="Institute of Engineering Research">공학연구원</span></dd>
+      </dl>
+      <h3>Education</h3>
+      <dl>
+        <dt data-en="Aug 2022">2022. 8</dt><dd><b data-en="Ph.D. in Industrial Engineering, Seoul National University">서울대학교 산업공학 박사</b><span data-en="Advised by Jaewook Lee">지도교수 이재욱</span><em data-en="Privacy-preserving Machine Learning for Protecting Sensitive Information">민감한 정보를 보호할 수 있는 프라이버시 보존 기계학습 기술 개발</em></dd>
+        <dt data-en="Aug 2017">2017. 8</dt><dd><b data-en="B.S. in Industrial Engineering, Seoul National University">서울대학교 산업공학 학사</b></dd>
+      </dl>
+    </div>
+  </section>
+  
+<section id="research" class="page wrap" aria-labelledby="researchtitle" hidden><h1 id="researchtitle">Research</h1>
+  <div class="topics">
+  <article id="privacy"><h2>Data Privacy</h2>
+    <p data-en="How much noise does a statistic need to protect individual records? We study this question for kernel means approximated with random features. We also work on private classification when some classes have very few examples.">차분 프라이버시를 보장하려면 통계량에 얼마나 많은 잡음을 더해야 할까요? 무작위 특성으로 커널 평균을 근사할 때 필요한 잡음의 크기를 계산하고, 데이터가 적은 범주에서도 분류 성능을 유지할 수 있는 방법을 연구합니다.</p>
+    <button type="button" data-topic="privacy" data-en="Related papers">관련 논문</button></article>
+  <article id="fairness"><h2>Algorithmic Fairness</h2>
+    <p data-en="Does a gap between survey respondents hold in the wider population? We examine how sampling designs and survey weights affect fairness estimates and their uncertainty. We also develop methods for reducing disparities in classification and clustering.">설문에 응답한 사람들 사이에서 관찰된 격차를 전체 인구에 일반화할 수 있을까요? 표본 추출 방식과 가중치에 따라 공정성 평가가 얼마나 달라지는지 분석합니다. 분류와 군집화에서 집단 간 격차를 줄이는 알고리즘도 개발합니다.</p>
+    <button type="button" data-topic="fairness" data-en="Related papers">관련 논문</button></article>
+  <article id="mobility"><h2>Urban Mobility</h2>
+    <p data-en="We study how organizations can forecast traffic together without pooling their raw data and how well the resulting models transfer across years and travel modes.">여러 기관이 교통 데이터를 한곳에 모으지 않고 교통량을 예측하는 방법을 연구합니다. 예측 성능이 연도와 교통수단에 따라 어떻게 달라지는지도 살펴봅니다.</p>
+    <div class="project"><button type="button" data-topic="mobility" data-en="Related papers">관련 논문</button><span id="mobilityLinks"></span></div>
+    <figure id="mobilityFigure" hidden></figure>
+  </article>
+  </div>
+</section>
+<section id="publications" class="page wrap" aria-labelledby="publicationstitle" hidden><h1 id="publicationstitle">Publications</h1>
+  <div class="tools">
+    <div class="filters" role="group" aria-label="Publication filters">
+        <button type="button" data-filter="recent" aria-pressed="true" data-en="Recent">최근 논문</button>
+        <button type="button" data-filter="all" aria-pressed="false" data-en="All">전체</button>
+        <button type="button" data-filter="conference" aria-pressed="false" data-en="Conferences">학회</button>
+        <button type="button" data-filter="journal" aria-pressed="false" data-en="Journals">저널</button>
+        <button type="button" data-filter="manuscript" aria-pressed="false" data-en="Under review">투고·수정 중</button>
+        <button id="searchBtn" class="icon" type="button" aria-label="Search publications" aria-expanded="false" aria-controls="searchRow"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/></svg></button>
+      </div>
+    </div>
+    <div id="searchRow" hidden>
+      <input id="find" type="search" placeholder="Search by title, author, venue or year" aria-label="Search publications" autocomplete="off">
+      <button type="button" id="clear" data-en="Clear search">검색 닫기</button>
+    </div>
+    <div id="topicBar" hidden><span id="topicLabel"></span><button type="button" id="clearTopic" data-en="Clear filter">필터 해제</button></div>
+    <div id="results" aria-live="polite" class="sr"></div>
+    <div id="papers"></div><p class="updateState" role="status"></p>
+    <div id="listFoot"><button type="button" id="more">View all publications</button><button type="button" id="exportBib">Download BibTeX</button></div>
+    
+  </section>
+<section id="teaching" class="page wrap" aria-labelledby="teachingtitle" hidden><h1 id="teachingtitle">Teaching</h1>
+  <div class="classes">
+    <h3 data-en="Graduate">대학원</h3>
+      <ul class="courses">
+        <li>Statistical Computing <span data-en="Spring 2026">2026년 1학기</span></li>
+        <li>Statistical Algorithms for Private Data Analysis <span data-en="Spring 2024, 2025">2024, 2025년 1학기</span></li>
+        <li>Theory of Regression Analysis <span data-en="Fall 2023, 2024">2023, 2024년 2학기</span></li>
+      </ul>
+      <h3 data-en="Undergraduate">학부</h3>
+      <ul class="courses">
+        <li>Introduction to Statistical Learning <span data-en="Fall 2024, 2026">2024, 2026년 2학기</span></li>
+        <li>Seminar in Statistics (Safe AI) <span data-en="Spring 2025">2025년 1학기</span></li>
+        <li>Statistical Mathematics I <span data-en="Spring 2024">2024년 1학기</span></li>
+        <li>Introduction to Statistics II <span data-en="Fall 2023">2023년 2학기</span></li>
+      </ul>
+    </div>
+  </section>
+  
+<section id="contact" class="page wrap" aria-labelledby="contacttitle" hidden><h1 id="contacttitle">Contact</h1>
+  <section class="apply" id="apply">
+    <h2 data-en="Join the lab">연구실 지원 안내</h2>
+    <p data-en="We welcome students who like to question the assumptions behind a result, work through a derivation, or investigate why an experiment turned out differently than expected.">논문을 읽다가 ‘이 가정이 꼭 필요할까?’라는 의문이 들면 직접 식을 유도해 보거나, 실험 결과가 예상과 다를 때 그 이유를 끝까지 파고드는 학생을 기다립니다.</p>
+    <p><span data-en="Please email me a short introduction and a research question you would like to work on. If you have explored it already, I would love to hear what you tried. ">간단한 자기소개와 직접 풀어 보고 싶은 문제를 적어 보내 주세요. 이미 시도해 본 방법이 있다면 그 과정도 궁금합니다. </span></p>
+    <a href="mailto:junyoungb@cau.ac.kr?subject=%5BEAI%20Lab%5D%20Research%20inquiry">junyoungb@cau.ac.kr</a>
+  </section>
+  <div class="contact">
+    <h2>Ethical AI Lab</h2>
+    <p data-en="Prof. Junyoung Byun, Department of Applied Statistics, Chung-Ang University">중앙대학교 응용통계학과 변준영 교수 연구실</p>
+    <dl><dt>Office</dt><dd><address data-en="Room 1048, Building 310, Chung-Ang University&lt;br&gt;84 Heukseok-ro, Dongjak-gu, Seoul 06974, Republic of Korea">서울특별시 동작구 흑석로 84 중앙대학교 310관 1048호 (06974)</address></dd>
+      <dt>Email</dt><dd><a href="mailto:junyoungb@cau.ac.kr">junyoungb@cau.ac.kr</a></dd>
+      <dt>Tel</dt><dd><a href="tel:+8228205161">+82 2 820 5161</a></dd>
+    </dl>
+    <a href="https://stat.cau.ac.kr/members/professor?seq=20" data-en="Department faculty profile">응용통계학과 교수 소개</a>
+  </div>
+</section>
+<noscript><p class="wrap">Please enable JavaScript to browse the site. <a href="https://scholar.google.com/citations?user=okHrGt0AAAAJ">Google Scholar</a></p></noscript>
+</main>
+<footer><div class="wrap">
+  <div><strong>Ethical AI Lab</strong><span>Chung-Ang University</span></div>
+  <div><a href="mailto:junyoungb@cau.ac.kr">junyoungb@cau.ac.kr</a><span>© 2026 Junyoung Byun</span></div>
+  <details><summary data-en="Map credits">지도 출처</summary><p>본 데이터는 통계청 <a href="https://sgis.kostat.go.kr">통계지리정보서비스(SGIS)</a>에서 공공누리 제1유형으로 개방한 행정동 경계를 가공한 것이며(가공: <a href="https://github.com/vuski/admdongkor">vuski/admdongkor</a>), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>으로 배포됩니다. 서울 지역 경계 단순화 및 도식화 (2024. 10. 기준).</p></details>
+</div></footer>
+<dialog id="citation" aria-labelledby="bibheading">
+  <div class="dialoghead"><h2 id="bibheading">BibTeX</h2><button type="button" id="dismiss" data-en="Close">닫기</button></div>
+  <pre tabindex="0" id="bibtext"></pre>
+  <div class="dialogfoot"><button type="button" id="copy" data-en="Copy">복사</button><button type="button" id="save" data-en="Download .bib">파일로 저장</button><span role="status" id="status"></span></div>
+</dialog>
+<script src="config.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
