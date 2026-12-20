@@ -55,7 +55,7 @@ main{flex:1;outline:none}
 .section-title>a{font-size:.94rem}
 .page{padding:52px 0 95px;max-width:960px}
 .page>h1{text-align:center;margin-bottom:43px}
-.profile,.contact,.classes h3,.cv h3{border-top:2px solid #222d38}
+.profile,.contact,.cv h3{border-top:2px solid #222d38}
 .profile{display:flex;gap:48px;padding:33px 0 36px;align-items:center}
 .profile img{width:171px;height:219px;object-fit:cover;object-position:center 28%}
 .profile h2{font-size:1.85rem;margin-bottom:6px}
@@ -66,8 +66,8 @@ dl{display:grid}
 dt{font-weight:600}
 .networks,.project{gap:6px 21px;flex-wrap:wrap;font-size:.97rem}
 .networks a,.project a,.contact>a,.bio-prose a{border-bottom:1px solid #a9c1d8;line-height:1.5}
-.cv h3,.classes h3{padding:19px 0 5px;margin-top:30px}
-.cv h3:first-child,.classes h3:first-child{margin-top:0}
+.cv h3{padding:19px 0 5px;margin-top:30px}
+.cv h3:first-child{margin-top:0}
 .cv p{padding:9px 0 1px}
 .cv dl{grid-template-columns:26% 1fr}
 .cv dt,.cv dd,.courses li{border-bottom:1px solid var(--line);padding:15px 0}
@@ -77,8 +77,9 @@ dt{font-weight:600}
 .cv dd em{margin-top:.25em}
 figure{grid-column:1/-1;margin-top:25px}
 figcaption{text-align:center;color:var(--gray);font-size:.92rem;line-height:1.65;margin-top:12px}
-.courses li{display:flex;justify-content:space-between;gap:16px;font-weight:520}
-.courses span{color:var(--gray);flex-shrink:0;font-weight:440}
+.courses li{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.courses strong{font-size:1.045rem;font-weight:585;text-wrap:pretty}
+.courses span{color:var(--gray);flex-shrink:0;font-size:.965rem;font-weight:440;font-variant-numeric:tabular-nums}
 .contact{padding:30px 0}
 .contact h2{margin-bottom:8px}
 .contact dl{margin:30px 0 22px;row-gap:11px}
@@ -215,10 +216,11 @@ pre{padding:19px;background:#f4f6f9;white-space:pre-wrap;font-size:.9rem;max-hei
   .profile dl,.contact dl{grid-template-columns:57px 1fr;margin:12px 0;font-size:.93rem}
   .profile .networks{font-size:.91rem;column-gap:14px}
   .cv dl{display:block}
-  .cv h3,.classes h3{font-size:1.16rem}
+  .cv h3{font-size:1.16rem}
   .cv dt{font-size:.91rem;border:0;padding-bottom:0}
   .cv dd{padding-top:3px}
-  .courses li{display:block}
+  .courses li{display:block;padding:13px 0}
+  .courses strong{display:block;text-wrap:balance}
   .courses span{font-size:.91rem;display:block;margin-top:4px}
   .cv p{font-size:.98rem;line-height:1.75}
   .project{column-gap:15px}
@@ -377,9 +379,9 @@ main>section{scroll-margin-top:90px}
   #mobilityFigure figcaption{font-size:.86rem;line-height:1.6;text-align:left}
 }
 
-/* Research projects */
-.grant-group+.grant-group{margin-top:39px}
-.grant-group h2{font-size:1.24rem;font-weight:680;padding-bottom:13px;border-bottom:2px solid #222d38}
+/* Projects and teaching */
+.grant-group+.grant-group,.classes+.classes{margin-top:39px}
+.grant-group h2,.classes h2{font-size:1.24rem;font-weight:680;padding-bottom:13px;border-bottom:2px solid #222d38}
 .grant{display:grid;grid-template-columns:22% 1fr;padding:24px 0 25px;border-bottom:1px solid var(--line)}
 .participation{font-size:.965rem;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.65;color:var(--gray)}
 .participation strong{display:block;font-size:.94rem;font-weight:590;color:var(--blue);margin-top:3px}
@@ -391,8 +393,8 @@ main>section{scroll-margin-top:90px}
   .grant{grid-template-columns:26% 1fr}
 }
 @media(max-width:680px){
-  .grant-group+.grant-group{margin-top:27px}
-  .grant-group h2{font-size:1.1rem;padding-bottom:10px}
+  .grant-group+.grant-group,.classes+.classes{margin-top:27px}
+  .grant-group h2,.classes h2{font-size:1.1rem;padding-bottom:10px}
   .grant{display:block;padding:18px 0 19px}
   .participation{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 14px;margin-bottom:5px}
   .participation,.participation strong{font-size:.9rem}
