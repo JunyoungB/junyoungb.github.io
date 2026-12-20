@@ -170,6 +170,19 @@ function language(korean) {
   render();
 }
 one('#language').onclick=()=>language(!ko);
+// The last day of each participation period is inclusive in Korea.
+function groupProjects(now=Date.now()){
+  const today=new Date(now+9*60*60*1000).toISOString().slice(0,10);
+  const ongoing=one('#ongoing .grants'), completed=one('#completed .grants');
+  const end=article=>article.querySelector('time:last-of-type').dateTime;
+  const grants=all('#projects .grant');
+  const current=grants.filter(g=>end(g)>=today);
+  const past=grants.filter(g=>end(g)<today).sort((a,b)=>end(b).localeCompare(end(a)));
+  ongoing.replaceChildren(...current);
+  completed.replaceChildren(...past);
+  one('#ongoing').hidden=!current.length;
+  one('#completed').hidden=!past.length;
+}
 function route(){
   menu(false);
   const parts=location.hash.slice(1).split('/');
@@ -180,6 +193,7 @@ function route(){
   for (const section of pages)section.hidden=section!==page;
   if(dlg.open)dlg.close();
   document.title=(active===nav[0]?'':active.textContent+' | ')+'Ethical AI Lab · Chung-Ang University';
+  if(page.id==='projects')groupProjects();
   if(page.id==='publications'){
     one('#searchRow').hidden=true;
     one('#searchBtn').setAttribute('aria-expanded','false');
