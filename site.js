@@ -157,9 +157,15 @@ const nav=all('nav a');
 const translated=all('[data-en]').map(e=>[e,e.textContent]);
 const params=new URLSearchParams(location.search);
 const pages=all('main>section');
+const homeTitle=document.title;
+function updateTitle(active) {
+  const title=ui('Ethical AI Lab | Prof. Junyoung Byun, Chung-Ang University',homeTitle);
+  document.title=(!active || active===nav[0]) ? title : active.textContent+' | '+title;
+}
 function language(korean) {
   ko=korean;
   document.documentElement.lang=ui('en','ko');
+  updateTitle(one('nav a[aria-current="page"]'));
   one('#language').textContent=ui('KO','EN');
   one('#language').lang=ui('ko','en');
   one('#language').setAttribute('aria-label',ui('한국어','English'));
@@ -192,7 +198,7 @@ function route(){
   nav.forEach(n=>{if(n===active)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current')});
   for (const section of pages)section.hidden=section!==page;
   if(dlg.open)dlg.close();
-  document.title=(active===nav[0]?'':active.textContent+' | ')+'Ethical AI Lab · Chung-Ang University';
+  updateTitle(active);
   if(page.id==='projects')groupProjects();
   if(page.id==='publications'){
     one('#searchRow').hidden=true;
