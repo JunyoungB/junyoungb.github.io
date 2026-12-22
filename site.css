@@ -418,8 +418,10 @@ main>section{scroll-margin-top:90px}
 .member-name h3{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px;margin-bottom:5px;font-size:1.25rem}
 html:lang(ko) .member-name h3 [lang=en],html:lang(en) .member-name h3 [lang=ko]{order:1;font-size:1rem;letter-spacing:-.01em;font-weight:500;color:var(--gray)}
 .member-name p,.member-topics,.member .networks{font-size:.96rem;line-height:1.48}
-.member-name time{display:block;font-size:.875rem;color:var(--gray);margin-top:1px}
+.member-name>time,.member-period{display:block;font-size:.875rem;color:var(--gray);margin-top:1px}
+.member-period time{white-space:nowrap}
 .member-topics{margin-top:10px;text-wrap:pretty}
+.member-topics p+p{margin-top:4px;text-wrap:pretty}
 .member .networks{margin-top:10px;gap:4px 16px;font-size:.93rem}
 @media(max-width:960px){
   .member-list{grid-template-columns:1fr}
