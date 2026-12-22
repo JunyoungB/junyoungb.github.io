@@ -159,8 +159,7 @@ const params=new URLSearchParams(location.search);
 const pages=all('main>section');
 const homeTitle=document.title;
 function updateTitle(active) {
-  const title=ui('Ethical AI Lab | Prof. Junyoung Byun, Chung-Ang University',homeTitle);
-  document.title=(!active || active===nav[0]) ? title : active.textContent+' | '+title;
+  document.title=(!active || active===nav[0]) ? homeTitle : active.textContent+' | '+homeTitle;
 }
 function language(korean) {
   ko=korean;
